@@ -95,6 +95,12 @@ public sealed class SecurityService : ISecurityService
         return _oauth.RemoveClientAppUser(request);
     }
 
+    public Task DisableClientAppUser(RemoveClientAppRequestDto request)
+        => _oauth.DisableClientAppUser(request);
+
+    public Task EnableClientAppUser(RemoveClientAppRequestDto request)
+        => _oauth.EnableClientAppUser(request);
+
     public Task<List<UsuarioResponseDto>> GetUsersClientApp()
         => _oauth.GetUsersClientApp();
 

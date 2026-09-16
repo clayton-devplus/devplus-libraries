@@ -53,6 +53,18 @@ public class DevplusOAuthService : IOAuthService
         catch (ApiException ex) { throw OAuthApiException.FromApiException(ex); }
     }
 
+    public async Task DisableClientAppUser(RemoveClientAppRequestDto request)
+    {
+        try { await _devplusOAuthUserService.DisableUser(request); }
+        catch (ApiException ex) { throw OAuthApiException.FromApiException(ex); }
+    }
+
+    public async Task EnableClientAppUser(RemoveClientAppRequestDto request)
+    {
+        try { await _devplusOAuthUserService.EnableUser(request); }
+        catch (ApiException ex) { throw OAuthApiException.FromApiException(ex); }
+    }
+
     public async Task<List<UsuarioResponseDto>> GetUsersClientApp()
     {
         try { return await _devplusOAuthUserService.GetUsersClientApp(); }

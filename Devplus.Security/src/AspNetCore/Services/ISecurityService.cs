@@ -18,6 +18,10 @@ public interface ISecurityService
 
     Task<CreateClientAppResponseDto> CreateClientAppUser(CreateClientAppRequestDto request);
     Task RemoveClientAppUser(RemoveClientAppRequestDto request);
+    // Desativação POR-SISTEMA (reversível): desabilita/reabilita o acesso do usuário a ESTE client_app
+    // (não deleta). O bloqueio GLOBAL do IdP NÃO é exposto aqui — só é feito no console do OAuth.
+    Task DisableClientAppUser(RemoveClientAppRequestDto request);
+    Task EnableClientAppUser(RemoveClientAppRequestDto request);
     Task<List<UsuarioResponseDto>> GetUsersClientApp();
 
     // Claims

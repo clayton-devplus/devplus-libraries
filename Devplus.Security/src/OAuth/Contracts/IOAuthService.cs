@@ -10,6 +10,9 @@ public interface IOAuthService
     Task Logout(RefreshTokenOAuthRequestDto refreshTokenRequest);
     Task<CreateClientAppResponseDto> CreateClientAppUser(CreateClientAppRequestDto request);
     Task RemoveClientAppUser(RemoveClientAppRequestDto request);
+    // Desativação POR-SISTEMA (reversível): desabilita/reabilita a matrícula no client_app do token.
+    Task DisableClientAppUser(RemoveClientAppRequestDto request);
+    Task EnableClientAppUser(RemoveClientAppRequestDto request);
     Task<List<UsuarioResponseDto>> GetUsersClientApp();
 
     // Claims

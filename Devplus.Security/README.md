@@ -404,6 +404,8 @@ public class MinhaApiService
 | `Logout()`                  | Faz logout do usuário             | ✅ Sim                  |
 | `CreateClientAppUser()`     | Cria novo usuário                 | ✅ Sim                  |
 | `RemoveClientAppUser()`     | Remove usuário existente          | ✅ Sim                  |
+| `DisableClientAppUser()`    | Desabilita o usuário NESTE sistema (reversível, não deleta) | ✅ Sim |
+| `EnableClientAppUser()`     | Reabilita o usuário desabilitado neste sistema | ✅ Sim   |
 | `GetUserClaims()`           | Obtém claims do usuário atual     | ✅ Sim                  |
 | `GetUserRoles()`            | Obtém roles do usuário atual      | ✅ Sim                  |
 | `GetTenantId()`             | Obtém ID do tenant atual          | ✅ Sim                  |
@@ -884,6 +886,14 @@ public class AddClaimRequest
 ```
 
 ## 📜 **Histórico de Versões**
+
+> ⚠️ Este histórico está incompleto (1.10.0 e 1.11.0 não foram registradas). A fonte da verdade da superfície é o código.
+
+### 1.12.0
+
+- 🚫 **Desativação de usuário POR-SISTEMA** (reversível): `DisableClientAppUser` / `EnableClientAppUser` — desabilita/reabilita a matrícula do usuário no client_app atual (escopo por `app_id` do token), sem deletar conta/roles/claims. O login naquele sistema passa a ser barrado (`MEMBERSHIP_DISABLED`) e as sessões ativas são revogadas na hora.
+- 🏷️ `UsuarioResponseDto.EnabledInApp` — status da matrícula neste sistema (para listar com flag "desabilitado"). `Ativada` continua sendo o bloqueio GLOBAL do IdP.
+- ℹ️ O bloqueio GLOBAL (soberano, todos os sistemas) é feito só no console do OAuth — não é exposto pela lib.
 
 ### 1.9.0
 

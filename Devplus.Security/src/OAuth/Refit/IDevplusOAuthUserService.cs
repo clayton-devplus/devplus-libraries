@@ -11,6 +11,14 @@ public interface IDevplusOAuthUserService
     [Post("/v1/integration/remove-client-app-user")]
     Task RemoveUser([Body] RemoveClientAppRequestDto removeUserRequest);
 
+    // Desativação POR-SISTEMA (reversível): desabilita/reabilita a matrícula do usuário no client_app
+    // do token (não deleta). Escopo resolvido pelo app_id do JWT encaminhado (SaaS mode).
+    [Post("/v1/integration/disable-client-app-user")]
+    Task DisableUser([Body] RemoveClientAppRequestDto request);
+
+    [Post("/v1/integration/enable-client-app-user")]
+    Task EnableUser([Body] RemoveClientAppRequestDto request);
+
     [Post("/v1/oauth2/logout")]
     Task Logout([Body] RefreshTokenOAuthRequestDto refreshTokenRequest);
 
