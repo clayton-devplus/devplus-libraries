@@ -19,6 +19,7 @@
 - 🛡️ **Tratamento robusto de erros** e reconexão automática
 - 📝 **Logging detalhado** para monitoramento e debug
 - 🔇 **Controle de log configurável** para evitar excesso de logs em produção
+- 🔐 **Conexão segura amqps/TLS** opcional via `UseTls`
 
 ---
 
@@ -777,10 +778,34 @@ public enum QueueType
     "VHost": "/", // Virtual Host (padrão: "/")
     "GlobalPrefetchCount": 10, // QoS global (padrão: 3)
     "UseGlobalPrefetch": true, // Usar QoS global (padrão: true)
+    "UseTls": false, // Conexão segura amqps/TLS (padrão: false)
     "MinimumLogLevel": "Information" // Nível mínimo de log (padrão: Information)
   }
 }
 ```
+
+#### 🔐 **Conexão segura (amqps/TLS)**
+
+Para conectar ao RabbitMQ por **amqps** basta habilitar `UseTls`. A opção é totalmente opcional: sem ela, a conexão continua em `amqp` na porta 5672 exatamente como antes.
+
+```json
+{
+  "RabbitMq": {
+    "Host": "rabbitmq.empresa.com",
+    "Username": "app-user",
+    "Password": "senha",
+    "UseTls": true
+  }
+}
+```
+
+| Comportamento         | Detalhe                                                                                   |
+| --------------------- | ----------------------------------------------------------------------------------------- |
+| **Porta**             | Com `UseTls: true` e sem `Port` informado, a biblioteca usa **5671** (padrão amqps). Se `Port` for informado, ele é respeitado. |
+| **Certificado**       | O certificado do servidor é validado pela cadeia de confiança do sistema operacional. Certificados auto-assinados exigem que a CA esteja instalada na máquina/container. |
+| **Nome do servidor**  | O `Host` é usado como nome esperado no certificado (SAN/CN). Use o mesmo hostname que consta no certificado, não o IP. |
+
+> ⚠️ **Atenção**: `UseTls: true` com `Port: 5672` tenta fazer handshake TLS na porta de texto puro e falha com `BrokerUnreachableException`. Deixe `Port` de fora ou informe a porta TLS do broker.
 
 #### 🔇 **Controle de Log (MinimumLogLevel)**
 
@@ -1198,4 +1223,4 @@ Contribuições são bem-vindas! Para contribuir:
 
 ---
 
-**Devplus.Messaging v3.0.1** - Mensageria robusta e escalável com sistema de redrive completo para aplicações .NET 🚀
+**Devplus.Messaging v3.3.0** - Mensageria robusta e escalável com sistema de redrive completo para aplicações .NET 🚀

@@ -13,6 +13,14 @@ public class RabbitMqConfig
     public bool UseGlobalPrefetch { get; set; } = false;
 
     /// <summary>
+    /// Habilita conexão segura (amqps/TLS) com o RabbitMQ.
+    /// Quando true e a porta não for informada, a porta padrão passa a ser 5671.
+    /// O certificado do servidor é validado normalmente pelo sistema operacional.
+    /// Padrão: false (conexão amqp em texto puro, comportamento atual).
+    /// </summary>
+    public bool UseTls { get; set; } = false;
+
+    /// <summary>
     /// Nível mínimo de log para a biblioteca de mensageria.
     /// Use LogLevel.Warning ou LogLevel.Error em produção para evitar excesso de logs.
     /// Use LogLevel.None para desabilitar completamente os logs da lib.

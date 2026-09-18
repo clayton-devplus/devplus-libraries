@@ -12,7 +12,8 @@ public static class MessagingServiceCollectionExtensions
 {
     public static IServiceCollection AddMessaging(this IServiceCollection services, IConfiguration configuration, bool RegisterConsumers = true)
     {
-        var rabbitMqConfig = configuration.GetSection("RabbitMq").Get<RabbitMqConfig>() ?? new RabbitMqConfig();
+        var rabbitMqSection = configuration.GetSection("RabbitMq");
+        var rabbitMqConfig = rabbitMqSection.Get<RabbitMqConfig>() ?? new RabbitMqConfig();
 
         var factory = new ConnectionFactory
         {
@@ -22,6 +23,17 @@ public static class MessagingServiceCollectionExtensions
             Password = rabbitMqConfig.Password,
             VirtualHost = rabbitMqConfig.VHost
         };
+
+        if (rabbitMqConfig.UseTls)
+        {
+            // Sem porta explícita, usa a porta padrão amqps (5671) em vez de 5672.
+            if (!rabbitMqSection.GetSection(nameof(RabbitMqConfig.Port)).Exists())
+                factory.Port = AmqpTcpEndpoint.DefaultAmqpSslPort;
+
+            factory.Ssl.Enabled = true;
+            // O client exige ServerName para o handshake TLS; usa o próprio Host.
+            factory.Ssl.ServerName = rabbitMqConfig.Host;
+        }
 
 
         services.AddSingleton<IConnectionFactory>(factory);
