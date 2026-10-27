@@ -5,6 +5,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using RabbitMQ.Client;
+using System.Net.Security;
 
 namespace Devplus.Messaging;
 
@@ -33,6 +34,12 @@ public static class MessagingServiceCollectionExtensions
             factory.Ssl.Enabled = true;
             // O client exige ServerName para o handshake TLS; usa o próprio Host.
             factory.Ssl.ServerName = rabbitMqConfig.Host;
+
+            // Aceita certificado de CA interna/auto-assinado ou com nome diferente do Host.
+            if (rabbitMqConfig.TlsIgnoreCertificateErrors)
+                factory.Ssl.AcceptablePolicyErrors = SslPolicyErrors.RemoteCertificateChainErrors
+                                                   | SslPolicyErrors.RemoteCertificateNameMismatch
+                                                   | SslPolicyErrors.RemoteCertificateNotAvailable;
         }
 
 

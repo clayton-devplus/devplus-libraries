@@ -21,6 +21,14 @@ public class RabbitMqConfig
     public bool UseTls { get; set; } = false;
 
     /// <summary>
+    /// Quando true, aceita o certificado do servidor RabbitMQ mesmo que ele não seja
+    /// confiável pelo sistema operacional (CA interna, auto-assinado ou nome diferente do Host).
+    /// A conexão continua criptografada. Só tem efeito com UseTls = true.
+    /// Padrão: false (validação normal do certificado).
+    /// </summary>
+    public bool TlsIgnoreCertificateErrors { get; set; } = false;
+
+    /// <summary>
     /// Nível mínimo de log para a biblioteca de mensageria.
     /// Use LogLevel.Warning ou LogLevel.Error em produção para evitar excesso de logs.
     /// Use LogLevel.None para desabilitar completamente os logs da lib.

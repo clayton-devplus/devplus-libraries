@@ -779,6 +779,7 @@ public enum QueueType
     "GlobalPrefetchCount": 10, // QoS global (padrão: 3)
     "UseGlobalPrefetch": true, // Usar QoS global (padrão: true)
     "UseTls": false, // Conexão segura amqps/TLS (padrão: false)
+    "TlsIgnoreCertificateErrors": false, // Aceita certificado não confiável do servidor (padrão: false)
     "MinimumLogLevel": "Information" // Nível mínimo de log (padrão: Information)
   }
 }
@@ -806,6 +807,19 @@ Para conectar ao RabbitMQ por **amqps** basta habilitar `UseTls`. A opção é t
 | **Nome do servidor**  | O `Host` é usado como nome esperado no certificado (SAN/CN). Use o mesmo hostname que consta no certificado, não o IP. |
 
 > ⚠️ **Atenção**: `UseTls: true` com `Port: 5672` tenta fazer handshake TLS na porta de texto puro e falha com `BrokerUnreachableException`. Deixe `Port` de fora ou informe a porta TLS do broker.
+
+**Certificado de CA interna ou auto-assinado:** se o broker usa um certificado que a máquina/container não reconhece (ou o nome no certificado é diferente do `Host`), a conexão falha com `BrokerUnreachableException`. Para conectar mesmo assim, habilite `TlsIgnoreCertificateErrors`. O tráfego continua criptografado, apenas a validação do certificado do servidor é desativada.
+
+```json
+{
+  "RabbitMq": {
+    "Host": "rabbitmq.empresa.local",
+    "Port": 5671,
+    "UseTls": true,
+    "TlsIgnoreCertificateErrors": true
+  }
+}
+```
 
 #### 🔇 **Controle de Log (MinimumLogLevel)**
 
@@ -1223,4 +1237,4 @@ Contribuições são bem-vindas! Para contribuir:
 
 ---
 
-**Devplus.Messaging v3.3.0** - Mensageria robusta e escalável com sistema de redrive completo para aplicações .NET 🚀
+**Devplus.Messaging v3.3.1** - Mensageria robusta e escalável com sistema de redrive completo para aplicações .NET 🚀
