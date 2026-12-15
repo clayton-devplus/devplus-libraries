@@ -21,4 +21,8 @@ public class TenantOption
     public Guid TenantId { get; set; }
     public string? TenantName { get; set; }
     public string? Logo { get; set; }
+
+    // true quando o usuário é TenantAdmin (dono) deste tenant neste sistema → o app mostra badge "Dono".
+    // Vem do IdP (campo isOwner no 409 MULTIPLE_CLIENT_APPS); repassado ao app pelo OAuthExceptionFilter.
+    public bool IsOwner { get; set; }
 }
